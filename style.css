@@ -106,18 +106,20 @@
     font-weight: 100;
 }
 
-input{
+input, .navbutton{
     background-color:#1E1E24;
     border:solid 2px #2E2E34;
-    border-radius:5px 0px 0px 5px;
+    border-radius:5px;
     color:#94A3B8;
     text-align:center;
+    width:fit-content;
+    height:fit-content;
+    font-size:0.9em;
+    height:auto;
+    margin:0em 0.2em 0em 0.2em;
 }
-nav button{
-    background-color:#1E1E24 !important;
-    border:solid 2px #2E2E34 !important;
-    border-left:none;
-    border-radius:0px 5px 5px 0px;
+button{
+    color:#e6e6e6 !important;
 }
 nav{
     display:flex;
