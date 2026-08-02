@@ -1,0 +1,91 @@
+#header {
+    display: flex;
+    align-items: flex-start;
+    background-color:#1E1E24;
+    border:solid 2px #2E2E34;
+    border-radius:15px;
+    padding:1.4em;
+    margin:0.4em;
+    height:min-content;
+    flex-wrap:wrap;
+    margin-bottom:1.4em;
+}
+
+#header * {
+    margin:0em;
+    text-align:left;
+    padding:0em;
+}
+
+#header-left {
+    flex: 0 0 auto;
+}
+
+#header-right {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    margin-left:1.4em;
+    align-items: left;
+}
+
+#avatar_url {
+    height:12em;
+    border-radius: 15px;
+}
+
+#login {
+    font-size:2.8em;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+#blog {
+    text-decoration: none;
+}
+
+#blog:hover {
+    text-decoration: underline;
+}
+
+#repos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1em;
+    margin: 0.6em;
+    align-items: start;
+    grid-auto-rows: fit-content(100%);
+}
+
+.repo-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background: #1E1E24;
+    border: 2px solid #2E2E34;
+    border-radius: 12px;
+    color: #e6e6e6;
+    text-decoration: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    height:auto;
+    align-items:center;
+    justify-content:flex-start;
+}
+.repo-card:hover {
+    background: #2E2E34;
+    text-decoration:none;
+}
+.repo-name {
+    font-weight: 700;
+    font-size: 1.1em;
+    margin-bottom: 0.3em;
+}
+.repo-desc {
+    font-size: 0.9rem;
+    color: #bdbdbd;
+    margin-bottom: 0.5rem;
+}
+.repo-meta {
+    font-size: 0.85rem;
+    color: #94A3B8;
+}
