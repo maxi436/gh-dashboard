@@ -86,6 +86,40 @@
     margin-bottom: 0.5rem;
 }
 .repo-meta {
-    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9em;
+    line-height: 0.9em;
     color: #94A3B8;
+    white-space: nowrap;
+}
+
+.material-symbols-outlined {
+    font-variation-settings:
+    'FILL' 0,
+    'wght' 100,
+    'GRAD' 0,
+    'opsz' 0.9em;
+    margin:0em;
+    font-size:0.9em;
+    font-weight: 100;
+}
+
+input{
+    background-color:#1E1E24;
+    border:solid 2px #2E2E34;
+    border-radius:5px 0px 0px 5px;
+    color:#94A3B8;
+    text-align:center;
+}
+nav button{
+    background-color:#1E1E24 !important;
+    border:solid 2px #2E2E34 !important;
+    border-left:none;
+    border-radius:0px 5px 5px 0px;
+}
+nav{
+    display:flex;
+    justify-content:center;
 }
