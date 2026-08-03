@@ -1,4 +1,4 @@
-#header {
+#head {
     display: flex;
     align-items:center;
     justify-content:center;
@@ -12,13 +12,13 @@
     margin-bottom:1.4em;
 }
 
-#header * {
+#head * {
     margin:0em;
     text-align:center;
     padding:0em;
 }
 
-#header-left {
+#head-left {
     display:flex;
     flex: 0 0 auto;
     flex-direction:row;
@@ -26,7 +26,7 @@
     justify-content:center;
 }
 
-#header-right {
+#head-right {
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
@@ -34,7 +34,7 @@
     align-items: left;
 }
 
-#avatar_url {
+img {
     height:12em;
     border-radius: 15px;
 }
@@ -58,14 +58,15 @@
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 1em;
     margin: 0.6em;
-    align-items: start;
+    align-items: stretch;
+    justify-content:center;;
     grid-auto-rows: fit-content(100%);
 }
 
 .repo-card {
     display: flex;
     flex-direction: column;
-    padding: 1rem;
+    padding:0.5em;
     background: #1E1E24;
     border: 2px solid #2E2E34;
     border-radius: 12px;
@@ -74,7 +75,7 @@
     transition: transform 0.12s ease, box-shadow 0.12s ease;
     height:auto;
     align-items:center;
-    justify-content:flex-start;
+    justify-content:center;
 }
 .repo-card:hover {
     background: #2E2E34;
@@ -89,6 +90,7 @@
     font-size: 0.9rem;
     color: #bdbdbd;
     margin-bottom: 0.5rem;
+    text-align:left;
 }
 .repo-meta {
     display: inline-flex;
@@ -98,16 +100,15 @@
     line-height: 0.9em;
     color: #94A3B8;
     white-space: nowrap;
+    margin:0em;
 }
 
 .material-symbols-outlined {
     font-variation-settings:
     'FILL' 0,
     'wght' 100,
-    'GRAD' 0,
-    'opsz' 0.9em;
+    'GRAD' 0;
     margin:0em;
-    font-size:0.9em;
     font-weight: 100;
 }
 
@@ -124,4 +125,14 @@ input, .navbutton{
 nav{
     display:flex;
     justify-content:center;
+}
+footer{
+    position:relative;
+}
+
+.username{
+    color:#A1A5A9;
+    font-size:1em;
+    position:relative;
+    bottom:0.9em;
 }

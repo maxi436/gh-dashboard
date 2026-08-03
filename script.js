@@ -1,131 +1,68 @@
-window.load = async function load() {
-    async function getUser(username) {
-        const response = await fetch(`https://api.github.com/users/${username}`);
+const HTMLhead = document.getElementById("head");
+const HTMLrepos = document.getElementById("repos");
 
-        if (!response.ok) {
-            throw new Error("Benutzer nicht gefunden");
-        }
-
-        const data = await response.json();
-        return data;
+async function data(username) {
+    const response = await fetch(`https://api.github.com/users/${username}`);
+    if (!response.ok) {
+        return null;
     }
-
-    const usernameInput = document.getElementById("username");
-    const username = usernameInput?.value.trim();
-    if (!username) {
-        alert("Bitte einen GitHub-Benutzernamen eingeben.");
-        return;
+    const data = await response.json();
+    return data;
+}
+async function repos(username) {
+    const response = await fetch(`https://api.github.com/users/${username}/repos`);
+    if (!response.ok) {
+        return null;
     }
-
-    const userData = await getUser(username);
-
-    const headerConfig = {
-        left: {
-            avatar_url: ["img", "src"]
-        },
-        right: {
-            login: "h1",
-            company: "p",
-            location: "p",
-            email: "p",
-            bio: "p",
-            blog: ["a", "href", "target=\"_blank\""]
-        }
-    };
-
-    function createHeaderElement(key, config) {
-        if (typeof config === "string") {
-            const el = document.createElement(config);
-            el.id = key;
-            el.textContent = userData[key] ?? "";
-            return el;
-        }
-
-        const [tag, attrName, ...extraAttrs] = config;
-        const el = document.createElement(tag);
-        el.id = key;
-        if (attrName) {
-            el.setAttribute(attrName, userData[key] ?? "");
-        }
-        if (tag !== "img") {
-            el.textContent = userData[key] ?? "";
-        }
-        extraAttrs.forEach(attr => {
-            const [name, value] = attr.split("=");
-            el.setAttribute(name, value.replace(/^"|"$/g, ""));
-        });
-        return el;
-    }
-
-    function renderHeader() {
-        const headerEl = document.getElementById("header");
-        if (!headerEl) return;
-
-        headerEl.innerHTML = "";
-        const left = document.createElement("div");
-        left.id = "header-left";
-        const right = document.createElement("div");
-        right.id = "header-right";
-
-        Object.entries(headerConfig.left).forEach(([key, config]) => {
-            left.appendChild(createHeaderElement(key, config));
-        });
-        Object.entries(headerConfig.right).forEach(([key, config]) => {
-            right.appendChild(createHeaderElement(key, config));
-        });
-
-        headerEl.appendChild(left);
-        headerEl.appendChild(right);
-    }
-
-    renderHeader();
-    async function getRepos(username) {
-        try {
-            const response = await fetch(`https://api.github.com/users/${username}/repos`);
-            if (!response.ok) throw new Error("An error occured while loading the repositories.");
-            const repos = await response.json();
-            const topRepos = repos
-                .sort((a, b) => b.stargazers_count - a.stargazers_count)
-                .slice(0, 6);
-            renderRepos(topRepos);
-        } catch (err) {
-            console.error(err);
-            const reposEl = document.getElementById("repos");
-            if (reposEl) reposEl.textContent = "An error occured while loading the repositories.";
-        }
-    }
-
-    function renderRepos(repos) {
-        const reposEl = document.getElementById("repos");
-        if (!reposEl) return;
-        reposEl.innerHTML = "";
-        repos.forEach(r => {
-            const card = document.createElement("a");
-            card.className = "repo-card";
-            card.href = r.html_url;
-            card.target = "_blank";
-            const name = document.createElement("div");
-            name.className = "repo-name";
-            name.textContent = r.name;
-
-            const desc = document.createElement("div");
-            desc.className = "repo-desc";
-            desc.textContent = r.description ?? "";
-
-            const meta = document.createElement("div");
-            meta.className = "repo-meta";
-            meta.innerHTML = `<span class="material-symbols-outlined">star</span> ${r.stargazers_count} | ${r.language ?? "-"}`;
-
-            card.appendChild(name);
-            if (r.description) card.appendChild(desc);
-            card.appendChild(meta);
-
-            reposEl.appendChild(card);
-        });
-    }
-
-    getRepos(userData.login);
+    const data = await response.json();
+    return data;
 }
 
+window.load = async function load(){
+    const username = document.getElementById("username").value;
+    
+    HTMLhead.textContent = "User not found!";
+    HTMLrepos.textContent = "";
+
+    const userData = await data(username);
+    HTMLhead.innerHTML = 
+        `<div id='head-left'>
+            <img src='${userData.avatar_url}'></img>
+        </div>
+        <div id='head-right'>
+            <h1>${userData.name ? userData.name : userData.login}</h1>
+            ${userData.name ? ` <p class="username">${userData.login}</p>` : ""}
+            <a target='_blank' href='${userData.blog}'>${userData.blog}</a>
+            ${userData.bio ? `<p>${userData.bio}</p>` : ""}
+            ${userData.location ? `<p>${userData.location}</p>` : ""}
+        </div>`
+    ;
+
+    HTMLrepos.textContent = "...";
+    const repoData = await repos(username);
+    HTMLrepos.innerHTML = "";
+    repoData.sort((a,b) => b.stargazers_count - a.stargazers_count);
+    if (repoData.length<=10){
+        repoData.forEach(repo => {
+            HTMLrepos.innerHTML+=
+                `<a target='_blank' href='${repo.html_url}' class='repo-card'>
+                    <h2 class='repo-name'>${repo.name}</h2>
+                    ${repo.description ? `<p class='repo-desc'>${repo.description}</p>` : ""}
+                    <p class='repo-meta'><span class="material-symbols-outlined">star</span>${repo.stargazers_count} | ${repo.language}</p>
+                </a>`
+            ;
+        });
+    }else{
+        for (let x=0; x<10; x++){
+            const repo=repoData[x];
+            HTMLrepos.innerHTML+=
+                `<a target='_blank' href='${repo.html_url}' class='repo-card'>
+                    <h2 class='repo-name'>${repo.name}</h2>
+                    ${repo.description ? `<p class='repo-desc'>${repo.description}</p>` : ""}
+                    <p class='repo-meta'><span class="material-symbols-outlined">star</span>${repo.stargazers_count} | ${repo.language}</p>
+                </a>`
+            ;
+        } 
+    }
+}
 load();
-document.getElementById("username").value="";
