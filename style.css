@@ -1,6 +1,7 @@
 #header {
     display: flex;
-    align-items: flex-start;
+    align-items:center;
+    justify-content:center;
     background-color:#1E1E24;
     border:solid 2px #2E2E34;
     border-radius:15px;
@@ -13,12 +14,16 @@
 
 #header * {
     margin:0em;
-    text-align:left;
+    text-align:center;
     padding:0em;
 }
 
 #header-left {
+    display:flex;
     flex: 0 0 auto;
+    flex-direction:row;
+    align-items:center;
+    justify-content:center;
 }
 
 #header-right {
