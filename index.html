@@ -11,7 +11,12 @@
     </head>
     <body>
         <nav>
-            <input class="navbutton" value="maxi436" type="text" id="username" placeholder="Enter GitHub username">
+            <input class="navbutton" value="maxi436" type="text" id="username" placeholder="enter username">
+            <select id="sort">
+                <option>Name</option>
+                <option selected>Stars</option>
+                <option>ID</option>
+            </select>
             <button class="navbutton" onclick="load()">Load</button>
         </nav>
         <section>
@@ -21,7 +26,7 @@
             </div>
         </section>
         <footer>
-            <button>(C) 2026 maxi436</button>
+            (C) 2026 maxi436
         </footer>
     </body>
     <script type="module" src="script.js"></script>

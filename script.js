@@ -20,18 +20,22 @@ async function repos(username) {
 
 window.load = async function load(){
     const username = document.getElementById("username").value;
-    
-    HTMLhead.textContent = "User not found!";
+    console.log(username);
+
+    HTMLhead.textContent = "User not found...";
     HTMLrepos.textContent = "";
 
     const userData = await data(username);
+    console.log(userData);
     HTMLhead.innerHTML = 
         `<div id='head-left'>
-            <img src='${userData.avatar_url}'></img>
+            <img src='${userData.avatar_url}' alt='profile photo'></img>
         </div>
         <div id='head-right'>
             <h1>${userData.name ? userData.name : userData.login}</h1>
             ${userData.name ? ` <p class="username">${userData.login}</p>` : ""}
+            ${userData.company&&userData.company!=userData.login ? `<p>Company: ${userData.company}</P>` : ""}
+            <p>${userData.followers} Followers | ${userData.following} Following</p>
             <a target='_blank' href='${userData.blog}'>${userData.blog}</a>
             ${userData.bio ? `<p>${userData.bio}</p>` : ""}
             ${userData.location ? `<p>${userData.location}</p>` : ""}
@@ -40,11 +44,21 @@ window.load = async function load(){
 
     HTMLrepos.textContent = "...";
     const repoData = await repos(username);
+    console.log(repoData)
     HTMLrepos.innerHTML = "";
-    repoData.sort((a,b) => b.stargazers_count - a.stargazers_count);
-    if (repoData.length<=10){
+    const sort=document.getElementById("sort").value;
+    if (sort==="Stars"){
+        repoData.sort((a,b) => b.stargazers_count - a.stargazers_count);
+    }else if (sort==="Commits"){
+        repoData.sort((a,b) => b.commits - a.commits);
+    }else if (sort==="ID"){
+        repoData.sort((a,b) => b.id - a.id);
+    }
+        if (repoData.lenght===0){
+        repos.textContent = "This user does not have any public repositories!";
+    }else{
         repoData.forEach(repo => {
-            HTMLrepos.innerHTML+=
+            HTMLrepos.innerHTML +=
                 `<a target='_blank' href='${repo.html_url}' class='repo-card'>
                     <h2 class='repo-name'>${repo.name}</h2>
                     ${repo.description ? `<p class='repo-desc'>${repo.description}</p>` : ""}
@@ -52,9 +66,10 @@ window.load = async function load(){
                 </a>`
             ;
         });
-    }else{
+    }
+    /*else{
         for (let x=0; x<10; x++){
-            const repo=repoData[x];
+            const repo = repoData[x];
             HTMLrepos.innerHTML+=
                 `<a target='_blank' href='${repo.html_url}' class='repo-card'>
                     <h2 class='repo-name'>${repo.name}</h2>
@@ -62,7 +77,7 @@ window.load = async function load(){
                     <p class='repo-meta'><span class="material-symbols-outlined">star</span>${repo.stargazers_count} | ${repo.language}</p>
                 </a>`
             ;
-        } 
-    }
+        }
+    }*/
 }
 load();
