@@ -25,14 +25,20 @@ window.load = async function load() {
     const username = document.getElementById("username").value;
     console.log(username);
 
-    HTMLhead.textContent = "User not found...";
+    HTMLhead.textContent = "";
     HTMLrepos.textContent = "";
 
     let userData;
     if (userDataSave[username]) {
+        HTMLhead.textContent="...";
         userData=userDataSave[username];
     } else {
+        HTMLhead.textContent="Fetching...";
         userData = await data(username);
+        if (!userData){
+            HTMLhead.textContent="User not found!";
+            return null;
+        }
         userDataSave[username] = userData;
         console.log(userData);
     }
@@ -54,22 +60,25 @@ window.load = async function load() {
     HTMLrepos.textContent = "...";
     let repoData;
     if (repoDataSave[username]) {
-        repoData=repoDataSave[username];
+        HTMLrepos.textContent="...";
+        repoData = repoDataSave[username];
     } else {
+        HTMLrepos.textContent="Fetching...";
         repoData = await repos(username);
         repoDataSave[username] = repoData;
         console.log(repoData);
     }
-    HTMLrepos.innerHTML = "";
+    HTMLrepos.innerHTML = "Sorting...";
     const sort=document.getElementById("sort").value;
     if (sort==="Stars"){
         repoData.sort((a,b) => b.stargazers_count - a.stargazers_count);
     }else if (sort==="Name"){
-        repoData.sort((a,b) => b.name - a.name);
+        repoData.sort((a,b) => b.id - a.id);
     }else if (sort==="ID"){
         repoData.sort((a,b) => b.id - a.id);
     }
-        if (repoData.lenght===0){
+    HTMLrepos.textContent="";
+    if (repoData.lenght===0){
         repos.textContent = "This user does not have any public repositories!";
     }else{
         repoData.forEach(repo => {
@@ -77,7 +86,8 @@ window.load = async function load() {
                 `<a target='_blank' href='${repo.html_url}' class='repo-card'>
                     <h2 class='repo-name'>${repo.name}</h2>
                     ${repo.description ? `<p class='repo-desc'>${repo.description}</p>` : ""}
-                    <p class='repo-meta'><span class="material-symbols-outlined">star</span>${repo.stargazers_count} | ${repo.language}</p>
+                    <p class='repo-meta'><span class="material-symbols-outlined">star</span>${repo.stargazers_count}
+                    ${repo.language ? ` | ${repo.language}` : ""}</p>
                 </a>`
             ;
         });

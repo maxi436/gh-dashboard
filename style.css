@@ -47,6 +47,7 @@ img {
     margin: 0.6em;
     justify-content: center;
     grid-auto-rows: min-content;
+    text-align:center;
 }
 
 .repo-card {
