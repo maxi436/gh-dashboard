@@ -74,8 +74,8 @@ window.load = async function load() {
         repoData.sort((a,b) => b.stargazers_count - a.stargazers_count);
     }else if (sort==="Name"){
         repoData.sort((a,b) => b.id - a.id);
-    }else if (sort==="ID"){
-        repoData.sort((a,b) => b.id - a.id);
+    }else {
+        HTMLrepos.textContent="Invalid sorting!";
     }
     HTMLrepos.textContent="";
     if (repoData.lenght===0){
