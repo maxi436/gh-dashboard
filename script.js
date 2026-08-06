@@ -1,6 +1,9 @@
 const HTMLhead = document.getElementById("head");
 const HTMLrepos = document.getElementById("repos");
 
+let userDataSave={};
+let repoDataSave={};
+
 async function data(username) {
     const response = await fetch(`https://api.github.com/users/${username}`);
     if (!response.ok) {
@@ -18,15 +21,21 @@ async function repos(username) {
     return data;
 }
 
-window.load = async function load(){
+window.load = async function load() {
     const username = document.getElementById("username").value;
     console.log(username);
 
     HTMLhead.textContent = "User not found...";
     HTMLrepos.textContent = "";
 
-    const userData = await data(username);
-    console.log(userData);
+    let userData;
+    if (userDataSave[username]) {
+        userData=userDataSave[username];
+    } else {
+        userData = await data(username);
+        userDataSave[username] = userData;
+        console.log(userData);
+    }
     HTMLhead.innerHTML = 
         `<div id='head-left'>
             <img src='${userData.avatar_url}' alt='profile photo'></img>
@@ -43,14 +52,20 @@ window.load = async function load(){
     ;
 
     HTMLrepos.textContent = "...";
-    const repoData = await repos(username);
-    console.log(repoData)
+    let repoData;
+    if (repoDataSave[username]) {
+        repoData=repoDataSave[username];
+    } else {
+        repoData = await repos(username);
+        repoDataSave[username] = repoData;
+        console.log(repoData);
+    }
     HTMLrepos.innerHTML = "";
     const sort=document.getElementById("sort").value;
     if (sort==="Stars"){
         repoData.sort((a,b) => b.stargazers_count - a.stargazers_count);
-    }else if (sort==="Commits"){
-        repoData.sort((a,b) => b.commits - a.commits);
+    }else if (sort==="Name"){
+        repoData.sort((a,b) => b.name - a.name);
     }else if (sort==="ID"){
         repoData.sort((a,b) => b.id - a.id);
     }
