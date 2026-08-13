@@ -72,14 +72,17 @@ window.load = async function load() {
     const sort=document.getElementById("sort").value;
     if (sort==="Stars"){
         repoData.sort((a,b) => b.stargazers_count - a.stargazers_count);
-    }else if (sort==="Name"){
-        repoData.sort((a,b) => b.id - a.id);
-    }else {
+    } else if (sort==="ID") {
+        repoData.sort((a,b) => a.id - b.id);
+    } else if (sort==="Name"){
+        repoData.sort((a,b) => a.name.localeCompare(b.name));
+    } else {
         HTMLrepos.textContent="Invalid sorting!";
+        return null;
     }
     HTMLrepos.textContent="";
-    if (repoData.lenght===0){
-        repos.textContent = "This user does not have any public repositories!";
+    if (repoData.length===0){
+        HTMLrepos.textContent = "This user does not have any public repositories!";
     }else{
         repoData.forEach(repo => {
             HTMLrepos.innerHTML +=
