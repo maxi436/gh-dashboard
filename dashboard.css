@@ -219,6 +219,19 @@ main > section.dashboard-section {
     font-weight: 600;
 }
 
+/* Top Sprachen */
+.profile-languages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.languages-label {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
 /* Zusatz-Infos (Firma, Ort, Blog) */
 .profile-details {
     display: flex;

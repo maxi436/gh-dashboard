@@ -50,6 +50,21 @@ function createStatPill(value, label) {
     return pill;
 }
 
+function getTopLanguages(repoData, limit = 3) {
+    if (!Array.isArray(repoData)) return [];
+
+    const counts = {};
+    repoData.forEach((repo) => {
+        if (repo.language) {
+            counts[repo.language] = (counts[repo.language] || 0) + 1;
+        }
+    });
+
+    return Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit);
+}
+
 function createActivityGraph(activityData) {
     const wrapper = document.createElement("div");
     wrapper.className = "activity-wrapper";
@@ -140,7 +155,7 @@ function renderProfile(HTMLhead, userData, repoData, activityData) {
     profileBtn.href = userData.html_url;
     profileBtn.target = "_blank";
     profileBtn.rel = "noopener noreferrer";
-    profileBtn.textContent = "GitHub ↗";
+    profileBtn.textContent = "GitHub";
     topRow.appendChild(profileBtn);
 
     headRight.appendChild(topRow);
@@ -164,6 +179,23 @@ function renderProfile(HTMLhead, userData, repoData, activityData) {
     statsRow.appendChild(createStatPill(userData.followers, "Followers"));
     statsRow.appendChild(createStatPill(userData.following, "Following"));
     headRight.appendChild(statsRow);
+
+    const topLanguages = getTopLanguages(repoData, 3);
+    if (topLanguages.length > 0) {
+        const langRow = document.createElement("div");
+        langRow.className = "profile-languages";
+
+        const langLabel = document.createElement("span");
+        langLabel.className = "languages-label";
+        langLabel.textContent = "Top Sprachen:";
+        langRow.appendChild(langLabel);
+
+        topLanguages.forEach(([lang, count]) => {
+            langRow.appendChild(createStatPill(count, lang));
+        });
+
+        headRight.appendChild(langRow);
+    }
 
     const hasCompany = userData.company && userData.company !== userData.login;
     const hasLocation = Boolean(userData.location);
@@ -262,69 +294,62 @@ function renderRepos(HTMLrepos, repoData, sortBy) {
             descEl.textContent = "Keine Beschreibung vorhanden.";
         }
         topDiv.appendChild(descEl);
-
         card.appendChild(topDiv);
-
         const bottomDiv = document.createElement("div");
         bottomDiv.className = "repo-bottom";
-
         if (repo.language) {
             const langSpan = document.createElement("span");
             langSpan.className = "repo-lang";
-
             const dot = document.createElement("span");
             dot.className = "lang-dot";
             langSpan.appendChild(dot);
             langSpan.appendChild(document.createTextNode(repo.language));
-
             bottomDiv.appendChild(langSpan);
         }
-
         const countsDiv = document.createElement("div");
         countsDiv.className = "repo-counts";
-
         if (repo.forks_count > 0) {
             const forksSpan = document.createElement("span");
             forksSpan.textContent = "Forks: " + repo.forks_count;
             countsDiv.appendChild(forksSpan);
         }
         const starsSpan = document.createElement("span");
-        starsSpan.className = "repo-stars";
-        starsSpan.textContent = "★ " + repo.stargazers_count;
-        countsDiv.appendChild(starsSpan);
-        bottomDiv.appendChild(countsDiv);
-        card.appendChild(bottomDiv);
-        fragment.appendChild(card);
+            starsSpan.className = "repo-stars";
+            starsSpan.textContent = repo.stargazers_count + " stars";
+            countsDiv.appendChild(starsSpan);
+            bottomDiv.appendChild(countsDiv);
+            card.appendChild(bottomDiv);
+            fragment.appendChild(card);
         });
         HTMLrepos.appendChild(fragment);
         }
         window.load = async function load() {
-        const HTMLhead = document.getElementById("head");
-        const HTMLrepos = document.getElementById("repos");
-        const usernameInput = document.getElementById("username");
-        const sortSelect = document.getElementById("sort");
-        if (!HTMLhead || !HTMLrepos || !usernameInput || !sortSelect) {
-        return;
+            const HTMLhead = document.getElementById("head");
+            const HTMLrepos = document.getElementById("repos");
+            const usernameInput = document.getElementById("username");
+            const sortSelect = document.getElementById("sort");
+            if (!HTMLhead || !HTMLrepos || !usernameInput || !sortSelect) {
+            return;
         }
         const username = usernameInput.value.trim();
         const sortBy = sortSelect.value;
         if (!username) {
-        HTMLhead.textContent = "Please enter a username.";
-        HTMLrepos.innerHTML = "";
-        return;
+            HTMLhead.textContent = "Please enter a username.";
+            HTMLrepos.innerHTML = "";
+            return;
         }
         const cacheKey = username.toLowerCase();
         try {
-        let userData = userDataSave[cacheKey];
-        let repoData = repoDataSave[cacheKey];
-        let activityData = activityDataSave[cacheKey];
-        if (!userData || !repoData) {
-        HTMLhead.textContent = "Fetching profile...";
-        HTMLrepos.textContent = "Fetching repositories...";
-        const [fetchedUser, fetchedRepos, fetchedActivity] = await Promise.all([
-        fetchUserData(username),
-        fetchUserRepos(username),
-        fetchUserActivity(username).catch(() => null)
+            let userData = userDataSave[cacheKey];
+            let repoData = repoDataSave[cacheKey];
+            let activityData = activityDataSave[cacheKey];
+            if (!userData || !repoData) {
+            HTMLhead.textContent = "Fetching profile...";
+            HTMLrepos.textContent = "Fetching repositories...";
+            const [fetchedUser, fetchedRepos, fetchedActivity] = await Promise.all([
+            fetchUserData(username),
+            fetchUserRepos(username),
+            fetchUserActivity(username).catch(() => null)
         ]);
         userData = fetchedUser;
         repoData = fetchedRepos;
@@ -336,12 +361,12 @@ function renderRepos(HTMLrepos, repoData, sortBy) {
         renderProfile(HTMLhead, userData, repoData, activityData);
         renderRepos(HTMLrepos, repoData, sortBy);
         } catch (error) {
-        HTMLhead.textContent = error.message;
-        HTMLrepos.innerHTML = "";
+            HTMLhead.textContent = error.message;
+            HTMLrepos.innerHTML = "";
         }
         };
         if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", window.load);
-        } else {
-        window.load();
+} else {
+    window.load();
 }
