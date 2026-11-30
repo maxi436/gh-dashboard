@@ -291,7 +291,7 @@ function renderRepos(HTMLrepos, repoData, sortBy) {
             descEl.textContent = repo.description;
         } else {
             descEl.className = "repo-desc empty";
-            descEl.textContent = "Keine Beschreibung vorhanden.";
+            descEl.textContent = "No description available.";
         }
         topDiv.appendChild(descEl);
         card.appendChild(topDiv);
