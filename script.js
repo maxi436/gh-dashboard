@@ -187,7 +187,7 @@ function renderProfile(HTMLhead, userData, repoData, activityData) {
 
         const langLabel = document.createElement("span");
         langLabel.className = "languages-label";
-        langLabel.textContent = "Top Sprachen:";
+        langLabel.textContent = "";
         langRow.appendChild(langLabel);
 
         topLanguages.forEach(([lang, count]) => {
